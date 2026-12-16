@@ -1,0 +1,6 @@
+{
+  "name": "Gestion des Fournitures Administratives",
+  "description": "Application professionnelle de gestion des stocks, entrées, délivrances aux services et suivi administratif pour administration publique.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
