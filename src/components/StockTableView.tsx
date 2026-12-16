@@ -165,8 +165,8 @@ export function StockTableView({
       {/* Filter & Export Bar */}
       <div className="bg-white border border-[#D4E2F0] rounded-lg p-4 space-y-3 no-print">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-3 flex-1">
-            <div className="relative min-w-[220px] flex-1 max-w-xs">
+          <div className="flex flex-wrap items-center gap-3 flex-1 w-full">
+            <div className="relative min-w-0 w-full sm:min-w-[220px] sm:flex-1 sm:max-w-xs">
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
@@ -186,7 +186,7 @@ export function StockTableView({
                 setCategoryFilter(e.target.value);
                 setPage(1);
               }}
-              className="px-3 py-2 text-sm border border-slate-300 rounded bg-white"
+              className="w-full sm:w-auto max-w-full px-3 py-2 text-sm border border-slate-300 rounded bg-white"
             >
               <option value="TOUTES">Toutes catégories</option>
               {workspace.settings.categories.map((cat) => (
@@ -196,7 +196,7 @@ export function StockTableView({
               ))}
             </select>
 
-            <div className="flex items-center gap-1 p-1 bg-[#EAF2F8] rounded">
+            <div className="flex flex-wrap items-center gap-1 p-1 bg-[#EAF2F8] rounded w-full sm:w-auto">
               {(
                 [
                   { id: 'ALL', label: 'Tous' },
@@ -252,24 +252,24 @@ export function StockTableView({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-slate-100 text-xs text-slate-600">
-          <span className="font-semibold text-[#17365D]">Filtrer les mouvements par date :</span>
-          <label className="flex items-center gap-1.5">
-            <span>Du</span>
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-2 border-t border-slate-100 text-xs text-slate-600">
+          <span className="font-semibold text-[#17365D] w-full sm:w-auto">Filtrer les mouvements par date :</span>
+          <label className="flex items-center gap-1.5 w-full sm:w-auto">
+            <span className="w-6 sm:w-auto">Du</span>
             <input
               type="date"
               value={dateFrom}
               onChange={(e) => setDateFrom(e.target.value)}
-              className="px-2 py-1 border border-slate-300 rounded font-mono-tabular"
+              className="flex-1 sm:flex-none px-2 py-1 border border-slate-300 rounded font-mono-tabular"
             />
           </label>
-          <label className="flex items-center gap-1.5">
-            <span>Au</span>
+          <label className="flex items-center gap-1.5 w-full sm:w-auto">
+            <span className="w-6 sm:w-auto">Au</span>
             <input
               type="date"
               value={dateTo}
               onChange={(e) => setDateTo(e.target.value)}
-              className="px-2 py-1 border border-slate-300 rounded font-mono-tabular"
+              className="flex-1 sm:flex-none px-2 py-1 border border-slate-300 rounded font-mono-tabular"
             />
           </label>
           {(dateFrom || dateTo) && (
@@ -284,7 +284,7 @@ export function StockTableView({
               Réinitialiser les dates
             </button>
           )}
-          <span className="ml-auto text-slate-600 font-medium">
+          <span className="w-full lg:w-auto lg:ml-auto text-slate-600 font-medium">
             <EditableText
               value={tLabel(workspace.settings, 'stock.formulaNote')}
               canEdit={canInlineEdit}

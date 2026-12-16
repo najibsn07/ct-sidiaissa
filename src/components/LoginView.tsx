@@ -92,19 +92,19 @@ export function LoginView({
     <div className="min-h-screen flex flex-col bg-[#EAF2F8]">
       {/* Official Administrative Top Band */}
       <header className="bg-[#17365D] text-white border-b border-white/15">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3.5">
-            <AdminEmblem logoDataUrl={logoDataUrl} size={42} />
-            <div>
-              <h1 className="text-base sm:text-lg font-bold tracking-tight">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between gap-3 sm:gap-4">
+          <div className="flex items-center gap-3 min-w-0">
+            <AdminEmblem logoDataUrl={logoDataUrl} size={40} className="shrink-0" />
+            <div className="min-w-0">
+              <h1 className="text-sm sm:text-lg font-bold tracking-tight leading-snug">
                 {tLabel({ customTexts }, 'app.title')}
               </h1>
-              <p className="text-xs text-blue-100/85">
+              <p className="text-[11px] sm:text-xs text-blue-100/85 truncate">
                 {tLabel({ customTexts }, 'app.subtitle')}
               </p>
             </div>
           </div>
-          <div className="hidden md:flex items-center gap-2 text-xs text-blue-100/90">
+          <div className="hidden md:flex items-center gap-2 text-xs text-blue-100/90 shrink-0">
             <Building2 className="w-4 h-4 shrink-0" />
             <span className="truncate max-w-xs">{administrationName}</span>
           </div>
@@ -112,10 +112,10 @@ export function LoginView({
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 flex items-center justify-center p-6">
+      <main className="flex-1 flex items-center justify-center p-3 sm:p-6">
         <div className="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 bg-white border border-[#D4E2F0] rounded-lg overflow-hidden">
           {/* Left Institutional Panel */}
-          <div className="lg:col-span-5 bg-[#17365D] text-white p-8 flex flex-col justify-between">
+          <div className="order-2 lg:order-1 lg:col-span-5 bg-[#17365D] text-white p-5 sm:p-8 flex flex-col justify-between">
             <div>
               <p className="text-xs uppercase tracking-wider text-blue-200 font-semibold mb-2">
                 {tLabel({ customTexts }, 'login.portalBadge')}
@@ -149,7 +149,7 @@ export function LoginView({
           </div>
 
           {/* Right Form Panel */}
-          <div className="lg:col-span-7 p-8">
+          <div className="order-1 lg:order-2 lg:col-span-7 p-5 sm:p-8">
             {needsAdminBootstrap ? (
               <form onSubmit={handleBootstrapSubmit} className="space-y-4">
                 <div className="pb-3 border-b border-slate-200">

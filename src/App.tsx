@@ -232,12 +232,12 @@ export default function App() {
         className="text-white border-b border-white/15 sticky top-0 z-30 no-print"
         style={{ backgroundColor: navyBg }}
       >
-        <div className="px-4 lg:px-6 py-3 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 min-w-0">
+        <div className="px-3 sm:px-4 lg:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-4">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
-              className="lg:hidden p-2 text-white hover:bg-white/10 rounded cursor-pointer"
+              className="lg:hidden p-2 min-w-[40px] min-h-[40px] flex items-center justify-center text-white hover:bg-white/10 rounded cursor-pointer shrink-0"
               aria-label="Ouvrir le menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -302,9 +302,32 @@ export default function App() {
         {/* Desktop & Mobile Sidebar */}
         <aside
           className={`${
-            mobileMenuOpen ? 'fixed inset-y-0 left-0 z-40 pt-16 block' : 'hidden'
-          } lg:static lg:block lg:pt-0 w-64 shrink-0 bg-white border-r border-[#D4E2F0] no-print`}
+            mobileMenuOpen
+              ? 'fixed inset-y-0 left-0 z-50 flex flex-col shadow-2xl'
+              : 'hidden'
+          } lg:static lg:flex lg:flex-col w-72 lg:w-64 max-w-[85vw] shrink-0 bg-white border-r border-[#D4E2F0] overflow-y-auto no-print`}
         >
+          {/* Mobile Drawer Top Header */}
+          <div
+            className="lg:hidden px-4 py-3 text-white flex items-center justify-between gap-2 shrink-0"
+            style={{ backgroundColor: navyBg }}
+          >
+            <div className="min-w-0">
+              <p className="text-xs font-bold truncate">{currentUser.fullName}</p>
+              <p className="text-[11px] text-blue-200">
+                {currentUser.role === 'ADMIN' ? 'Administrateur' : 'Utilisateur'}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(false)}
+              className="p-1.5 text-white hover:bg-white/15 rounded cursor-pointer shrink-0"
+              aria-label="Fermer le menu"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+
           <div className="p-4 border-b border-slate-100">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
               Navigation principale
@@ -363,21 +386,21 @@ export default function App() {
         {/* Mobile Backdrop */}
         {mobileMenuOpen && (
           <div
-            className="fixed inset-0 z-30 bg-slate-900/40 lg:hidden no-print"
+            className="fixed inset-0 z-40 bg-slate-900/45 lg:hidden no-print"
             onClick={() => setMobileMenuOpen(false)}
           />
         )}
 
         {/* Main Workspace Content */}
-        <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-7">
-          <div className="max-w-7xl mx-auto space-y-5">
+        <main className="flex-1 min-w-0 p-3 sm:p-5 lg:p-7">
+          <div className="max-w-7xl mx-auto space-y-4 sm:space-y-5 min-w-0">
             {/* Section Title Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#D4E2F0] no-print">
-              <div>
-                <p className="text-xs text-slate-500">
+            <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3 pb-3 border-b border-[#D4E2F0] no-print">
+              <div className="min-w-0">
+                <p className="text-[11px] sm:text-xs text-slate-500 truncate">
                   {workspace.settings.administrationName} · {activeNavLabel}
                 </p>
-                <h2 className="text-xl font-bold text-[#17365D]">
+                <h2 className="text-lg sm:text-xl font-bold text-[#17365D] break-words">
                   <EditableText
                     value={activeNavLabel}
                     canEdit={canInlineEdit}

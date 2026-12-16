@@ -308,12 +308,12 @@ export function ReportsView({
         {/* Context parameter selector */}
         <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-slate-100 text-sm">
           {docType === 'bon_delivrance' && (
-            <label className="flex items-center gap-2">
-              <span className="text-xs font-semibold text-slate-700">Sélectionner la décharge :</span>
+            <label className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 w-full sm:w-auto min-w-0 max-w-full">
+              <span className="text-xs font-semibold text-slate-700 shrink-0">Sélectionner la décharge :</span>
               <select
                 value={selectedDeliveryId}
                 onChange={(e) => setSelectedDeliveryId(e.target.value)}
-                className="px-3 py-1.5 text-sm border border-slate-300 rounded bg-white"
+                className="w-full sm:w-auto max-w-full min-w-0 px-3 py-1.5 text-sm border border-slate-300 rounded bg-white"
               >
                 {activeDeliveries.map((d) => (
                   <option key={d.id} value={d.id}>
@@ -325,12 +325,12 @@ export function ReportsView({
           )}
 
           {docType === 'fiche_fourniture' && (
-            <label className="flex items-center gap-2">
-              <span className="text-xs font-semibold text-slate-700">Fourniture :</span>
+            <label className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 w-full sm:w-auto min-w-0 max-w-full">
+              <span className="text-xs font-semibold text-slate-700 shrink-0">Fourniture :</span>
               <select
                 value={selectedSupplyId}
                 onChange={(e) => setSelectedSupplyId(e.target.value)}
-                className="px-3 py-1.5 text-sm border border-slate-300 rounded bg-white"
+                className="w-full sm:w-auto max-w-full min-w-0 px-3 py-1.5 text-sm border border-slate-300 rounded bg-white"
               >
                 {activeSupplies.map((s) => (
                   <option key={s.id} value={s.id}>
@@ -342,12 +342,12 @@ export function ReportsView({
           )}
 
           {docType === 'historique_service' && (
-            <label className="flex items-center gap-2">
-              <span className="text-xs font-semibold text-slate-700">Service bénéficiaire :</span>
+            <label className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 w-full sm:w-auto min-w-0 max-w-full">
+              <span className="text-xs font-semibold text-slate-700 shrink-0">Service bénéficiaire :</span>
               <select
                 value={selectedServiceId}
                 onChange={(e) => setSelectedServiceId(e.target.value)}
-                className="px-3 py-1.5 text-sm border border-slate-300 rounded bg-white"
+                className="w-full sm:w-auto max-w-full min-w-0 px-3 py-1.5 text-sm border border-slate-300 rounded bg-white"
               >
                 {workspace.services.map((srv) => (
                   <option key={srv.id} value={srv.id}>
@@ -359,13 +359,13 @@ export function ReportsView({
           )}
 
           {docType === 'rapport_mensuel' && (
-            <label className="flex items-center gap-2">
-              <span className="text-xs font-semibold text-slate-700">Mois concerné :</span>
+            <label className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 w-full sm:w-auto min-w-0 max-w-full">
+              <span className="text-xs font-semibold text-slate-700 shrink-0">Mois concerné :</span>
               <input
                 type="month"
                 value={selectedMonth}
                 onChange={(e) => setSelectedMonth(e.target.value)}
-                className="px-3 py-1.5 text-sm font-mono-tabular border border-slate-300 rounded"
+                className="w-full sm:w-auto px-3 py-1.5 text-sm font-mono-tabular border border-slate-300 rounded"
               />
             </label>
           )}
@@ -373,26 +373,26 @@ export function ReportsView({
       </div>
 
       {/* Printable Official Administrative Sheet Preview */}
-      <article className="bg-white border border-[#D4E2F0] rounded-lg p-8 max-w-5xl mx-auto print-sheet">
+      <article className="bg-white border border-[#D4E2F0] rounded-lg p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto print-sheet">
         {/* Official Administrative Header */}
         <header className="border-b-2 border-[#17365D] pb-4 mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div className="flex items-center gap-3.5">
+          <div className="flex items-center gap-3.5 min-w-0">
             <AdminEmblem logoDataUrl={workspace.settings.logoDataUrl} size={48} />
-            <div>
-              <p className="text-sm font-bold uppercase text-[#17365D]">
+            <div className="min-w-0">
+              <p className="text-sm font-bold uppercase text-[#17365D] break-words">
                 {workspace.settings.administrationName}
               </p>
-              <p className="text-xs font-medium text-slate-600">
+              <p className="text-xs font-medium text-slate-600 break-words">
                 {workspace.settings.managingServiceName}
               </p>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[11px] text-slate-500 break-words">
                 {[workspace.settings.address, workspace.settings.phone, workspace.settings.email]
                   .filter(Boolean)
                   .join(' · ')}
               </p>
             </div>
           </div>
-          <div className="text-left sm:text-right text-xs text-slate-600">
+          <div className="text-left sm:text-right text-xs text-slate-600 shrink-0">
             <p className="font-mono-tabular font-semibold text-[#17365D]">
               Date : {new Date().toLocaleDateString('fr-FR')}
             </p>
@@ -404,7 +404,7 @@ export function ReportsView({
 
         {/* Document Title */}
         <div className="mb-6 text-center">
-          <h2 className="text-xl font-bold text-[#17365D] tracking-tight">
+          <h2 className="text-lg sm:text-xl font-bold text-[#17365D] tracking-tight">
             <EditableText
               value={documentData.title}
               canEdit={canInlineEdit}
@@ -418,11 +418,11 @@ export function ReportsView({
 
         {/* Metadata Summary Box */}
         {documentData.metaLines && documentData.metaLines.length > 0 && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 bg-[#EAF2F8]/55 border border-[#D4E2F0] rounded p-4 mb-6 text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 bg-[#EAF2F8]/55 border border-[#D4E2F0] rounded p-3 sm:p-4 mb-6 text-xs">
             {documentData.metaLines.map((m) => (
-              <div key={m.label} className="flex items-baseline justify-between border-b border-slate-200/70 pb-1">
+              <div key={m.label} className="flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-200/70 pb-1">
                 <span className="font-semibold text-[#17365D]">{m.label} :</span>
-                <span className="text-slate-800 font-medium">{m.value}</span>
+                <span className="text-slate-800 font-medium break-words">{m.value}</span>
               </div>
             ))}
           </div>

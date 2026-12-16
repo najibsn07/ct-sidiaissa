@@ -287,9 +287,9 @@ export function UsersView({
 
       {/* Create / Edit User Modal */}
       {formOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4" role="dialog" aria-modal="true">
-          <form onSubmit={handleSaveUser} className="w-full max-w-lg bg-white border border-slate-200 rounded-lg overflow-hidden">
-            <div className="px-5 py-4 bg-[#17365D] text-white flex items-center justify-between">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-3 sm:p-4" role="dialog" aria-modal="true">
+          <form onSubmit={handleSaveUser} className="w-full max-w-lg max-h-[92vh] flex flex-col bg-white border border-slate-200 rounded-lg overflow-hidden">
+            <div className="px-4 sm:px-5 py-4 bg-[#17365D] text-white flex items-center justify-between shrink-0">
               <h3 className="text-base font-semibold">
                 {editingUser ? `Modifier le compte : ${editingUser.username}` : 'Nouveau compte utilisateur'}
               </h3>
@@ -298,7 +298,7 @@ export function UsersView({
               </button>
             </div>
 
-            <div className="p-5 space-y-4">
+            <div className="p-4 sm:p-5 space-y-4 overflow-y-auto">
               {error && (
                 <div className="p-3 rounded bg-red-50 border border-red-200 text-sm text-[#D64545]">{error}</div>
               )}
@@ -407,7 +407,7 @@ export function UsersView({
               )}
             </div>
 
-            <div className="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
+            <div className="px-4 sm:px-5 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap justify-end gap-2 shrink-0">
               <button type="button" onClick={() => setFormOpen(false)} className="px-4 py-2 text-sm border border-slate-300 rounded bg-white cursor-pointer">
                 Annuler
               </button>

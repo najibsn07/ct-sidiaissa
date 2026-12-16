@@ -127,6 +127,15 @@ export function EntriesView({
     }
   }
 
+  function handleResetEntryForm() {
+    setSupplyId(activeSupplies[0]?.id || '');
+    setQuantity('');
+    setReceivedDate(new Date().toISOString().slice(0, 10));
+    setSupplier('');
+    setObservations('');
+    setError(null);
+  }
+
   function openEditModal(entry: StockEntry) {
     setEditingEntry(entry);
     setEditSupplyId(entry.supplyId);
@@ -202,9 +211,9 @@ export function EntriesView({
       {/* Entry Form */}
       {canCreate ? (
         <section className="bg-white border border-[#D4E2F0] rounded-lg overflow-hidden">
-          <div className="px-5 py-3.5 bg-[#17365D] text-white flex items-center justify-between">
+          <div className="px-4 sm:px-5 py-3.5 bg-[#17365D] text-white flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <ArrowDownToLine className="w-4 h-4 text-[#EAF2F8]" />
+              <ArrowDownToLine className="w-4 h-4 text-[#EAF2F8] shrink-0" />
               <h3 className="text-sm font-semibold">
                 <EditableText
                   value={tLabel(workspace.settings, 'entries.formTitle')}
@@ -217,7 +226,7 @@ export function EntriesView({
             <span className="text-xs font-mono-tabular text-blue-200">N° auto : {nextEntryNumber}</span>
           </div>
 
-          <form onSubmit={handleCreateEntry} className="p-5 space-y-4">
+          <form onSubmit={handleCreateEntry} className="p-4 sm:p-5 space-y-4">
             {error && (
               <div className="p-3 rounded bg-red-50 border border-red-200 text-sm text-[#D64545]">
                 {error}
@@ -304,7 +313,7 @@ export function EntriesView({
               </div>
             </div>
 
-            <div className="flex items-center justify-between pt-2">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2">
               <p className="text-xs text-slate-500">
                 Stock après validation :{' '}
                 <span className="font-mono-tabular font-semibold text-[#219653]">
@@ -314,25 +323,35 @@ export function EntriesView({
                   {selectedSupply?.unit}
                 </span>
               </p>
-              {submitting ? (
+              <div className="flex flex-wrap items-center gap-2.5">
                 <button
-                  type="submit"
-                  disabled
-                  className="px-4 py-2 text-sm font-semibold text-white bg-[#219653] rounded flex items-center gap-2 opacity-60"
+                  type="button"
+                  disabled={submitting}
+                  onClick={handleResetEntryForm}
+                  className="px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded hover:bg-slate-50 cursor-pointer disabled:opacity-50"
                 >
-                  <Plus className="w-4 h-4" />
-                  <span>Enregistrement...</span>
+                  Annuler
                 </button>
-              ) : (
-                <EditableLabelButton
-                  type="submit"
-                  value={tLabel(workspace.settings, 'entries.submitButton')}
-                  canEdit={canInlineEdit}
-                  onSave={(v) => onSaveText('entries.submitButton', v)}
-                  icon={<Plus className="w-4 h-4 shrink-0" />}
-                  className="px-4 py-2 text-sm font-semibold text-white bg-[#219653] hover:bg-[#1a7c43] rounded flex items-center gap-2 cursor-pointer"
-                />
-              )}
+                {submitting ? (
+                  <button
+                    type="submit"
+                    disabled
+                    className="px-4 py-2 text-sm font-semibold text-white bg-[#219653] rounded flex items-center gap-2 opacity-60"
+                  >
+                    <Plus className="w-4 h-4" />
+                    <span>Enregistrement...</span>
+                  </button>
+                ) : (
+                  <EditableLabelButton
+                    type="submit"
+                    value={tLabel(workspace.settings, 'entries.submitButton')}
+                    canEdit={canInlineEdit}
+                    onSave={(v) => onSaveText('entries.submitButton', v)}
+                    icon={<Plus className="w-4 h-4 shrink-0" />}
+                    className="px-4 py-2 text-sm font-semibold text-white bg-[#219653] hover:bg-[#1a7c43] rounded flex items-center gap-2 cursor-pointer"
+                  />
+                )}
+              </div>
             </div>
           </form>
         </section>
@@ -345,7 +364,7 @@ export function EntriesView({
       {/* Entries Register Table */}
       <section className="bg-white border border-[#D4E2F0] rounded-lg overflow-hidden">
         <div className="p-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <div className="relative flex-1 max-w-sm">
+          <div className="relative flex-1 min-w-0 w-full sm:max-w-sm">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
@@ -459,9 +478,9 @@ export function EntriesView({
 
       {/* Edit Modal */}
       {editingEntry && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4" role="dialog" aria-modal="true">
-          <form onSubmit={handleSaveEdit} className="w-full max-w-lg bg-white border border-slate-200 rounded-lg overflow-hidden">
-            <div className="px-5 py-4 bg-[#17365D] text-white flex items-center justify-between">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-3 sm:p-4" role="dialog" aria-modal="true">
+          <form onSubmit={handleSaveEdit} className="w-full max-w-lg max-h-[92vh] flex flex-col bg-white border border-slate-200 rounded-lg overflow-hidden">
+            <div className="px-4 sm:px-5 py-4 bg-[#17365D] text-white flex items-center justify-between shrink-0">
               <h3 className="text-base font-semibold">
                 Corriger l'entrée {editingEntry.entryNumber}
               </h3>
@@ -469,7 +488,7 @@ export function EntriesView({
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="p-5 space-y-4">
+            <div className="p-4 sm:p-5 space-y-4 overflow-y-auto">
               {editError && (
                 <div className="p-3 rounded bg-red-50 border border-red-200 text-sm text-[#D64545]">{editError}</div>
               )}
@@ -487,7 +506,7 @@ export function EntriesView({
                   ))}
                 </select>
               </div>
-              <div className="grid grid-cols-2 gap-3.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1">Quantité reçue</label>
                   <input
@@ -530,7 +549,7 @@ export function EntriesView({
                 />
               </div>
             </div>
-            <div className="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
+            <div className="px-4 sm:px-5 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap justify-end gap-2 shrink-0">
               <button type="button" onClick={() => setEditingEntry(null)} className="px-4 py-2 text-sm border border-slate-300 rounded bg-white cursor-pointer">
                 Annuler
               </button>

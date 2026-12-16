@@ -73,7 +73,7 @@ export function EditableText({
             onChange={(e) => setDraft(e.target.value)}
             onKeyDown={handleKeyDown}
             disabled={saving}
-            className={`px-2 py-1 text-sm font-normal text-slate-900 bg-white border border-[#2563A6] rounded shadow-xs min-w-[220px] ${inputClassName}`}
+            className={`px-2 py-1 text-sm font-normal text-slate-900 bg-white border border-[#2563A6] rounded shadow-xs min-w-0 w-full sm:min-w-[220px] max-w-full ${inputClassName}`}
           />
         ) : (
           <input
@@ -83,7 +83,7 @@ export function EditableText({
             onChange={(e) => setDraft(e.target.value)}
             onKeyDown={handleKeyDown}
             disabled={saving}
-            className={`px-2 py-0.5 text-sm font-normal text-slate-900 bg-white border border-[#2563A6] rounded shadow-xs min-w-[160px] ${inputClassName}`}
+            className={`px-2 py-0.5 text-sm font-normal text-slate-900 bg-white border border-[#2563A6] rounded shadow-xs min-w-0 w-full sm:min-w-[160px] max-w-full ${inputClassName}`}
           />
         )}
         <button

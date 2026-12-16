@@ -166,8 +166,8 @@ export function DashboardView({
   return (
     <div className="space-y-6">
       {/* Administrative Welcome Header */}
-      <section className="bg-white border border-[#D4E2F0] rounded-lg p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <div className="space-y-1">
+      <section className="bg-white border border-[#D4E2F0] rounded-lg p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div className="space-y-1 min-w-0">
           <div className="text-xs font-semibold text-[#2563A6] uppercase tracking-wider flex flex-wrap items-center gap-1.5">
             <EditableText
               value={tLabel(s, 'dashboard.welcomeKicker')}
@@ -235,7 +235,7 @@ export function DashboardView({
       {/* 7 KPI Metrics Grid */}
       <section aria-label="Indicateurs clés du stock">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-white border border-[#D4E2F0] rounded-lg p-4">
+          <div className="bg-white border border-[#D4E2F0] rounded-lg p-4 min-w-0">
             <div className="flex items-center justify-between text-xs font-medium text-slate-500">
               <EditableText
                 value={tLabel(s, 'dashboard.kpi.suppliesTitle')}
@@ -256,7 +256,7 @@ export function DashboardView({
             </p>
           </div>
 
-          <div className="bg-white border border-[#D4E2F0] rounded-lg p-4">
+          <div className="bg-white border border-[#D4E2F0] rounded-lg p-4 min-w-0">
             <div className="flex items-center justify-between text-xs font-medium text-slate-500">
               <EditableText
                 value={tLabel(s, 'dashboard.kpi.stockTitle')}
@@ -277,7 +277,7 @@ export function DashboardView({
             </p>
           </div>
 
-          <div className="bg-white border border-[#D4E2F0] rounded-lg p-4">
+          <div className="bg-white border border-[#D4E2F0] rounded-lg p-4 min-w-0">
             <div className="flex items-center justify-between text-xs font-medium text-slate-500">
               <EditableText
                 value={tLabel(s, 'dashboard.kpi.entriesTitle')}
@@ -294,7 +294,7 @@ export function DashboardView({
             </p>
           </div>
 
-          <div className="bg-white border border-[#D4E2F0] rounded-lg p-4">
+          <div className="bg-white border border-[#D4E2F0] rounded-lg p-4 min-w-0">
             <div className="flex items-center justify-between text-xs font-medium text-slate-500">
               <EditableText
                 value={tLabel(s, 'dashboard.kpi.deliveriesTitle')}
@@ -311,7 +311,7 @@ export function DashboardView({
             </p>
           </div>
 
-          <div className="bg-white border border-[#D4E2F0] rounded-lg p-4">
+          <div className="bg-white border border-[#D4E2F0] rounded-lg p-4 min-w-0">
             <div className="flex items-center justify-between text-xs font-medium text-slate-500">
               <EditableText
                 value={tLabel(s, 'dashboard.kpi.servicesTitle')}
@@ -332,7 +332,7 @@ export function DashboardView({
             </p>
           </div>
 
-          <div className="bg-white border border-[#D4E2F0] rounded-lg p-4">
+          <div className="bg-white border border-[#D4E2F0] rounded-lg p-4 min-w-0">
             <div className="flex items-center justify-between text-xs font-medium text-slate-500">
               <EditableText
                 value={tLabel(s, 'dashboard.kpi.lowStockTitle')}
@@ -353,7 +353,7 @@ export function DashboardView({
             </p>
           </div>
 
-          <div className="bg-white border border-[#D4E2F0] rounded-lg p-4 sm:col-span-2 lg:col-span-2">
+          <div className="bg-white border border-[#D4E2F0] rounded-lg p-4 sm:col-span-2 lg:col-span-2 min-w-0">
             <div className="flex items-center justify-between text-xs font-medium text-slate-500">
               <EditableText
                 value={tLabel(s, 'dashboard.kpi.outStockTitle')}
@@ -388,9 +388,9 @@ export function DashboardView({
       {/* 4 Modern Charts Grid */}
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Chart 1: Fournitures les plus utilisées */}
-        <div className="bg-white border border-[#D4E2F0] rounded-lg p-5">
-          <div className="flex items-center justify-between mb-4">
-            <div>
+        <div className="bg-white border border-[#D4E2F0] rounded-lg p-4 sm:p-5 min-w-0">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div className="min-w-0">
               <h3 className="text-base font-semibold text-[#17365D]">
                 <EditableText
                   value={tLabel(s, 'dashboard.chart.topUsedTitle')}
@@ -438,9 +438,9 @@ export function DashboardView({
         </div>
 
         {/* Chart 2: Mouvements mensuels du stock (Entrées vs Sorties) */}
-        <div className="bg-white border border-[#D4E2F0] rounded-lg p-5">
-          <div className="flex items-center justify-between mb-4">
-            <div>
+        <div className="bg-white border border-[#D4E2F0] rounded-lg p-4 sm:p-5 min-w-0">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div className="min-w-0">
               <h3 className="text-base font-semibold text-[#17365D]">
                 <EditableText
                   value={tLabel(s, 'dashboard.chart.monthlyTitle')}
@@ -468,7 +468,7 @@ export function DashboardView({
             </div>
           </div>
 
-          <div className="h-52 flex items-end justify-between gap-3 pt-6 pb-2 border-b border-slate-200">
+          <div className="h-52 flex items-end justify-between gap-2 sm:gap-3 pt-6 pb-2 border-b border-slate-200">
             {monthlyStats.map((m) => {
               const inHeight = Math.max(4, Math.round((m.entriesQty / maxMonthlyFlow) * 145));
               const outHeight = Math.max(4, Math.round((m.deliveriesQty / maxMonthlyFlow) * 145));
@@ -478,40 +478,40 @@ export function DashboardView({
                   key={m.month}
                   onMouseEnter={() => setHoveredMonth(m.month)}
                   onMouseLeave={() => setHoveredMonth(null)}
-                  className="flex-1 flex flex-col items-center gap-1.5 relative"
+                  className="flex-1 flex flex-col items-center gap-1.5 relative min-w-0"
                 >
                   {isHovered && (
                     <div className="absolute -top-6 bg-[#17365D] text-white text-[11px] font-mono-tabular px-2 py-0.5 rounded whitespace-nowrap z-10">
                       +{m.entriesQty} / -{m.deliveriesQty}
                     </div>
                   )}
-                  <div className="flex items-end gap-1.5 h-40">
+                  <div className="flex items-end gap-1 sm:gap-1.5 h-40">
                     <div
-                      className="w-4 sm:w-5 bg-[#219653] rounded-t-xs transition-all"
+                      className="w-3 sm:w-5 bg-[#219653] rounded-t-xs transition-all"
                       style={{ height: `${inHeight}px` }}
                       title={`Entrées : ${m.entriesQty}`}
                     />
                     <div
-                      className="w-4 sm:w-5 bg-[#2563A6] rounded-t-xs transition-all"
+                      className="w-3 sm:w-5 bg-[#2563A6] rounded-t-xs transition-all"
                       style={{ height: `${outHeight}px` }}
                       title={`Délivrances : ${m.deliveriesQty}`}
                     />
                   </div>
-                  <span className="text-[11px] font-medium text-slate-600">{m.label}</span>
+                  <span className="text-[11px] font-medium text-slate-600 truncate max-w-full">{m.label}</span>
                 </div>
               );
             })}
           </div>
-          <div className="mt-3 flex items-center justify-between text-xs text-slate-600 font-mono-tabular">
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 font-mono-tabular">
             <span>Total entrées : +{totalInQty.toLocaleString('fr-FR')}</span>
             <span>Total sorties : -{totalOutQty.toLocaleString('fr-FR')}</span>
           </div>
         </div>
 
         {/* Chart 3: Évolution du stock restant */}
-        <div className="bg-white border border-[#D4E2F0] rounded-lg p-5">
-          <div className="flex items-center justify-between mb-4">
-            <div>
+        <div className="bg-white border border-[#D4E2F0] rounded-lg p-4 sm:p-5 min-w-0">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div className="min-w-0">
               <h3 className="text-base font-semibold text-[#17365D] flex items-center gap-2">
                 <TrendingUp className="w-4 h-4 text-[#2563A6]" />
                 <EditableText
@@ -605,9 +605,9 @@ export function DashboardView({
         </div>
 
         {/* Chart 4: Délivrances par service bénéficiaire */}
-        <div className="bg-white border border-[#D4E2F0] rounded-lg p-5">
-          <div className="flex items-center justify-between mb-4">
-            <div>
+        <div className="bg-white border border-[#D4E2F0] rounded-lg p-4 sm:p-5 min-w-0">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div className="min-w-0">
               <h3 className="text-base font-semibold text-[#17365D]">
                 <EditableText
                   value={tLabel(s, 'dashboard.chart.servicesTitle')}

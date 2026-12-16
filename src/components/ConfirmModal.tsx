@@ -37,33 +37,33 @@ export function ConfirmModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-3 sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="confirm-modal-title"
     >
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-md bg-white border border-slate-200 rounded-lg overflow-hidden"
+        className="w-full max-w-md bg-white border border-slate-200 rounded-lg overflow-hidden max-h-[92vh] flex flex-col"
       >
-        <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <AlertTriangle className={`w-5 h-5 ${danger ? 'text-[#D64545]' : 'text-[#F2994A]'}`} />
-            <h3 id="confirm-modal-title" className="text-base font-semibold text-[#17365D]">
+        <div className="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200 flex items-center justify-between shrink-0">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <AlertTriangle className={`w-5 h-5 shrink-0 ${danger ? 'text-[#D64545]' : 'text-[#F2994A]'}`} />
+            <h3 id="confirm-modal-title" className="text-base font-semibold text-[#17365D] truncate">
               {title}
             </h3>
           </div>
           <button
             type="button"
             onClick={onCancel}
-            className="p-1 text-slate-400 hover:text-slate-700 rounded cursor-pointer"
+            className="p-1 text-slate-400 hover:text-slate-700 rounded cursor-pointer shrink-0"
             aria-label="Fermer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="p-5 space-y-4">
+        <div className="p-4 sm:p-5 space-y-4 overflow-y-auto">
           <p className="text-sm text-slate-700 leading-relaxed">{message}</p>
           {requireReason && (
             <div>
@@ -81,7 +81,7 @@ export function ConfirmModal({
           )}
         </div>
 
-        <div className="px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2.5">
+        <div className="px-4 sm:px-5 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-end gap-2.5 shrink-0">
           <button
             type="button"
             onClick={onCancel}

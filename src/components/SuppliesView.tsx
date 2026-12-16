@@ -57,9 +57,10 @@ export function SuppliesView({
   // Detail modal (Fiche individuelle)
   const [inspectItem, setInspectItem] = useState<SupplyWithStock | null>(null);
 
-  // Delete confirmation
+  // Delete confirmation & action errors
   const [deleteTarget, setDeleteTarget] = useState<SupplyWithStock | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [actionError, setActionError] = useState<string | null>(null);
 
   const filteredSupplies = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -174,13 +175,14 @@ export function SuppliesView({
   }
 
   async function handleRestore(item: SupplyWithStock) {
+    setActionError(null);
     try {
       const res = await apiRequest<{ workspace: WorkspaceSnapshot }>(`/api/supplies/${item.id}/restore`, {
         method: 'POST',
       });
       onWorkspaceUpdate(res.workspace, `Fourniture "${item.designation}" restaurée.`);
     } catch (err) {
-      alert(err instanceof Error ? err.message : 'Restauration impossible.');
+      setActionError(err instanceof Error ? err.message : 'Restauration impossible.');
     }
   }
 
@@ -196,7 +198,7 @@ export function SuppliesView({
       {/* Toolbar */}
       <div className="bg-white border border-[#D4E2F0] rounded-lg p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
         <div className="flex flex-wrap items-center gap-3 flex-1">
-          <div className="relative flex-1 min-w-[220px] max-w-sm">
+          <div className="relative flex-1 min-w-0 w-full sm:min-w-[220px] sm:max-w-sm">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
@@ -210,7 +212,7 @@ export function SuppliesView({
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
-            className="px-3 py-2 text-sm border border-slate-300 rounded bg-white focus:outline-none focus:border-[#2563A6]"
+            className="w-full sm:w-auto max-w-full px-3 py-2 text-sm border border-slate-300 rounded bg-white focus:outline-none focus:border-[#2563A6]"
           >
             <option value="TOUTES">Toutes les catégories</option>
             {workspace.settings.categories.map((cat) => (
@@ -244,6 +246,12 @@ export function SuppliesView({
           />
         )}
       </div>
+
+      {actionError && (
+        <div className="p-3 rounded bg-red-50 border border-red-200 text-sm text-[#D64545]">
+          {actionError}
+        </div>
+      )}
 
       {/* Supplies Table */}
       <div className="bg-white border border-[#D4E2F0] rounded-lg overflow-hidden">
@@ -369,9 +377,9 @@ export function SuppliesView({
 
       {/* Add/Edit Modal */}
       {formOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4" role="dialog" aria-modal="true">
-          <form onSubmit={handleSubmit} className="w-full max-w-lg bg-white border border-slate-200 rounded-lg overflow-hidden">
-            <div className="px-5 py-4 bg-[#17365D] text-white flex items-center justify-between">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-3 sm:p-4" role="dialog" aria-modal="true">
+          <form onSubmit={handleSubmit} className="w-full max-w-lg max-h-[92vh] flex flex-col bg-white border border-slate-200 rounded-lg overflow-hidden">
+            <div className="px-4 sm:px-5 py-4 bg-[#17365D] text-white flex items-center justify-between shrink-0">
               <h3 className="text-base font-semibold">
                 {editingItem ? `Modifier la fourniture ${editingItem.code}` : 'Nouvelle fourniture administrative'}
               </h3>
@@ -384,7 +392,7 @@ export function SuppliesView({
               </button>
             </div>
 
-            <div className="p-5 space-y-4">
+            <div className="p-4 sm:p-5 space-y-4 overflow-y-auto">
               {formError && (
                 <div className="p-3 rounded bg-red-50 border border-red-200 text-sm text-[#D64545]">
                   {formError}
@@ -499,7 +507,7 @@ export function SuppliesView({
               </div>
             </div>
 
-            <div className="px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2.5">
+            <div className="px-4 sm:px-5 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-end gap-2.5 shrink-0">
               <button
                 type="button"
                 onClick={() => setFormOpen(false)}
@@ -521,23 +529,23 @@ export function SuppliesView({
 
       {/* Inspect Supply Modal (Fiche individuelle) */}
       {inspectItem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4" role="dialog" aria-modal="true">
-          <div className="w-full max-w-2xl bg-white border border-slate-200 rounded-lg overflow-hidden max-h-[90vh] flex flex-col">
-            <div className="px-5 py-4 bg-[#17365D] text-white flex items-center justify-between">
-              <div>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-3 sm:p-4" role="dialog" aria-modal="true">
+          <div className="w-full max-w-2xl bg-white border border-slate-200 rounded-lg overflow-hidden max-h-[92vh] flex flex-col">
+            <div className="px-4 sm:px-5 py-4 bg-[#17365D] text-white flex items-center justify-between shrink-0">
+              <div className="min-w-0 pr-2">
                 <p className="text-xs text-blue-200">Fiche individuelle · Code {inspectItem.code}</p>
-                <h3 className="text-base font-semibold">{inspectItem.designation}</h3>
+                <h3 className="text-base font-semibold truncate">{inspectItem.designation}</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setInspectItem(null)}
-                className="p-1 text-blue-100 hover:text-white rounded cursor-pointer"
+                className="p-1 text-blue-100 hover:text-white rounded cursor-pointer shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="p-5 overflow-y-auto space-y-5">
+            <div className="p-4 sm:p-5 overflow-y-auto space-y-5">
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-[#EAF2F8]/60 p-4 rounded border border-[#D4E2F0]">
                 <div>
                   <span className="text-xs text-slate-500">Stock initial</span>
@@ -569,7 +577,7 @@ export function SuppliesView({
                 <h4 className="text-sm font-semibold text-[#17365D] mb-2">
                   Mouvements enregistrés ({itemOperations.length})
                 </h4>
-                <div className="border border-slate-200 rounded overflow-hidden">
+                <div className="border border-slate-200 rounded overflow-x-auto">
                   <table className="w-full text-left text-xs border-collapse">
                     <thead>
                       <tr className="bg-slate-50 border-b border-slate-200 text-slate-600">

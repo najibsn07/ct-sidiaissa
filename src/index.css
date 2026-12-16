@@ -17,6 +17,7 @@
 @layer base {
   html {
     overflow-y: scroll;
+    overflow-x: clip;
     scrollbar-gutter: stable;
     scrollbar-width: auto;
     scrollbar-color: #2563A6 #DCE8F5;
@@ -28,6 +29,7 @@
     color: #0F233C;
     -webkit-font-smoothing: antialiased;
     margin: 0;
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4, .font-display {

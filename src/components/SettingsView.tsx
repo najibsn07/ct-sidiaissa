@@ -222,6 +222,28 @@ export function SettingsView({
     persistCustomTexts({}, 'Tous les textes ont été réinitialisés aux valeurs par défaut.');
   }
 
+  function handleCancelSettings() {
+    setAdministrationName(s.administrationName);
+    setManagingServiceName(s.managingServiceName);
+    setAddress(s.address);
+    setPhone(s.phone);
+    setEmail(s.email);
+    setLogoDataUrl(s.logoDataUrl);
+    setPrimaryNavy(s.primaryNavy);
+    setAccentBlue(s.accentBlue);
+    setBackgroundBlue(s.backgroundBlue);
+    setDefaultMinThreshold(String(s.defaultMinThreshold));
+    setCategories(s.categories);
+    setNewCategory('');
+    setError(null);
+  }
+
+  function handleCancelTexts() {
+    setCustomTextsDraft({ ...(s.customTexts || {}) });
+    setTextFilter('');
+    setError(null);
+  }
+
   async function handleAddOrUpdateService(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
@@ -338,9 +360,9 @@ export function SettingsView({
 
       {/* Administration Identity & Visual Settings Form */}
       <form onSubmit={handleSaveSettings} className="bg-white border border-[#D4E2F0] rounded-lg overflow-hidden">
-        <div className="px-5 py-3.5 bg-[#17365D] text-white flex items-center justify-between">
+        <div className="px-4 sm:px-5 py-3.5 bg-[#17365D] text-white flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Building2 className="w-4 h-4" />
+            <Building2 className="w-4 h-4 shrink-0" />
             <h3 className="text-sm font-semibold">
               <EditableText
                 value={tLabel(s, 'settings.identityTitle')}
@@ -350,17 +372,27 @@ export function SettingsView({
               />
             </h3>
           </div>
-          <button
-            type="submit"
-            disabled={saving}
-            className="px-3.5 py-1.5 text-xs font-semibold bg-[#219653] hover:bg-[#1a7c43] text-white rounded flex items-center gap-1.5 cursor-pointer"
-          >
-            <Save className="w-3.5 h-3.5" />
-            <span>{saving ? 'Enregistrement...' : 'Enregistrer les paramètres'}</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              disabled={saving}
+              onClick={handleCancelSettings}
+              className="px-3.5 py-1.5 text-xs font-semibold text-blue-100 hover:text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded cursor-pointer disabled:opacity-50"
+            >
+              Annuler
+            </button>
+            <button
+              type="submit"
+              disabled={saving}
+              className="px-3.5 py-1.5 text-xs font-semibold bg-[#219653] hover:bg-[#1a7c43] text-white rounded flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+            >
+              <Save className="w-3.5 h-3.5" />
+              <span>{saving ? 'Enregistrement...' : 'Enregistrer les paramètres'}</span>
+            </button>
+          </div>
         </div>
 
-        <div className="p-5 space-y-6">
+        <div className="p-4 sm:p-5 space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1">
@@ -424,7 +456,7 @@ export function SettingsView({
               <label className="block text-xs font-semibold text-slate-700 mb-2">
                 Logo de l'administration (affiché dans l'en-tête et les documents)
               </label>
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 <label className="px-3.5 py-2 text-xs font-semibold text-[#17365D] bg-[#EAF2F8] hover:bg-[#dce9f4] border border-[#C6DAEC] rounded flex items-center gap-1.5 cursor-pointer">
                   <Upload className="w-3.5 h-3.5" />
                   <span>Importer un logo (PNG/SVG)</span>
@@ -452,14 +484,14 @@ export function SettingsView({
                 step={1}
                 value={defaultMinThreshold}
                 onChange={(e) => setDefaultMinThreshold(e.target.value)}
-                className="w-40 px-3 py-2 text-sm font-mono-tabular border border-slate-300 rounded"
+                className="w-full sm:w-40 px-3 py-2 text-sm font-mono-tabular border border-slate-300 rounded"
               />
             </div>
           </div>
 
           {/* Interface Colors */}
           <div className="pt-4 border-t border-slate-200 space-y-3">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-xs font-semibold text-[#17365D]">
                 <Palette className="w-4 h-4 text-[#2563A6]" />
                 <span>Couleurs de l'interface administrative</span>
@@ -498,18 +530,18 @@ export function SettingsView({
             <p className="text-xs font-semibold text-[#17365D]">
               Liste des catégories de fournitures
             </p>
-            <div className="flex gap-2 max-w-md">
+            <div className="flex flex-wrap sm:flex-nowrap gap-2 w-full max-w-md">
               <input
                 type="text"
                 value={newCategory}
                 onChange={(e) => setNewCategory(e.target.value)}
                 placeholder="Nouvelle catégorie..."
-                className="flex-1 px-3 py-1.5 text-sm border border-slate-300 rounded"
+                className="min-w-0 flex-1 px-3 py-1.5 text-sm border border-slate-300 rounded"
               />
               <button
                 type="button"
                 onClick={handleAddCategory}
-                className="px-3 py-1.5 text-xs font-semibold text-white bg-[#2563A6] rounded flex items-center gap-1 cursor-pointer"
+                className="px-3 py-1.5 text-xs font-semibold text-white bg-[#2563A6] rounded flex items-center gap-1 cursor-pointer shrink-0"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Ajouter</span>
@@ -543,10 +575,10 @@ export function SettingsView({
         onSubmit={handleSaveAllTexts}
         className="bg-white border border-[#D4E2F0] rounded-lg overflow-hidden"
       >
-        <div className="px-5 py-3.5 bg-[#17365D] text-white flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <Type className="w-4 h-4" />
-            <div>
+        <div className="px-4 sm:px-5 py-3.5 bg-[#17365D] text-white flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2 min-w-0">
+            <Type className="w-4 h-4 shrink-0" />
+            <div className="min-w-0">
               <h3 className="text-sm font-semibold">
                 Personnalisation de tous les textes, titres et sous-titres
               </h3>
@@ -557,6 +589,14 @@ export function SettingsView({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              disabled={savingTexts}
+              onClick={handleCancelTexts}
+              className="px-3 py-1.5 text-xs font-semibold text-blue-100 hover:text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded cursor-pointer disabled:opacity-50"
+            >
+              Annuler
+            </button>
             <button
               type="button"
               disabled={savingTexts}
@@ -577,9 +617,9 @@ export function SettingsView({
           </div>
         </div>
 
-        <div className="p-5 space-y-5">
+        <div className="p-4 sm:p-5 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="relative flex-1 min-w-[240px] max-w-md">
+            <div className="relative flex-1 min-w-0 w-full sm:min-w-[240px] sm:max-w-md">
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
@@ -706,26 +746,25 @@ export function SettingsView({
               placeholder="Responsable du service"
               className="px-3 py-2 text-sm border border-slate-300 rounded"
             />
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <button
                 type="submit"
                 className="flex-1 px-4 py-2 text-xs font-semibold text-white bg-[#2563A6] hover:bg-[#1d518a] rounded cursor-pointer"
               >
                 {editingService ? 'Enregistrer la modification' : 'Ajouter le service'}
               </button>
-              {editingService && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setEditingService(null);
-                    setNewServiceName('');
-                    setNewServiceDirector('');
-                  }}
-                  className="px-3 py-2 text-xs border border-slate-300 rounded bg-white cursor-pointer"
-                >
-                  Annuler
-                </button>
-              )}
+              <button
+                type="button"
+                onClick={() => {
+                  setEditingService(null);
+                  setNewServiceName('');
+                  setNewServiceDirector('');
+                  setError(null);
+                }}
+                className="px-3 py-2 text-xs border border-slate-300 rounded bg-white hover:bg-slate-50 cursor-pointer"
+              >
+                Annuler
+              </button>
             </div>
           </form>
 

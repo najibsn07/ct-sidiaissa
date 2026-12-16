@@ -172,6 +172,17 @@ export function DeliveriesView({
     }
   }
 
+  function handleResetDeliveryForm() {
+    setSupplyId(activeSupplies[0]?.id || '');
+    setQuantity('');
+    const firstSrv = activeServices[0];
+    setServiceId(firstSrv?.id || '');
+    setResponsibleName(firstSrv?.directorName || '');
+    setDeliveryDate(new Date().toISOString().slice(0, 10));
+    setObservations('');
+    setError(null);
+  }
+
   function openEditModal(del: StockDelivery) {
     setEditingDelivery(del);
     setEditSupplyId(del.supplyId);
@@ -299,9 +310,9 @@ export function DeliveriesView({
       {/* Delivery Form */}
       {canCreate ? (
         <section className="bg-white border border-[#D4E2F0] rounded-lg overflow-hidden">
-          <div className="px-5 py-3.5 bg-[#17365D] text-white flex flex-wrap items-center justify-between gap-2">
+          <div className="px-4 sm:px-5 py-3.5 bg-[#17365D] text-white flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <ArrowUpFromLine className="w-4 h-4 text-[#EAF2F8]" />
+              <ArrowUpFromLine className="w-4 h-4 text-[#EAF2F8] shrink-0" />
               <h3 className="text-sm font-semibold">
                 <EditableText
                   value={tLabel(workspace.settings, 'deliveries.formTitle')}
@@ -311,7 +322,7 @@ export function DeliveriesView({
                 />
               </h3>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
               {isAdmin && (
                 <button
                   type="button"
@@ -332,7 +343,7 @@ export function DeliveriesView({
             </div>
           </div>
 
-          <form onSubmit={handleCreateDelivery} className="p-5 space-y-4">
+          <form onSubmit={handleCreateDelivery} className="p-4 sm:p-5 space-y-4">
             {error && (
               <div className="p-3 rounded bg-red-50 border border-red-200 text-sm text-[#D64545]">
                 {error}
@@ -447,7 +458,7 @@ export function DeliveriesView({
               </div>
             </div>
 
-            <div className="flex items-center justify-between pt-2">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2">
               <p className="text-xs text-slate-600">
                 Stock disponible :{' '}
                 <span className="font-mono-tabular font-semibold text-[#17365D]">
@@ -463,26 +474,36 @@ export function DeliveriesView({
                 )}
               </p>
 
-              {submitting ? (
+              <div className="flex flex-wrap items-center gap-2.5">
                 <button
-                  type="submit"
-                  disabled
-                  className="px-4 py-2 text-sm font-semibold text-white bg-[#2563A6] rounded flex items-center gap-2 opacity-50"
+                  type="button"
+                  disabled={submitting}
+                  onClick={handleResetDeliveryForm}
+                  className="px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded hover:bg-slate-50 cursor-pointer disabled:opacity-50"
                 >
-                  <Plus className="w-4 h-4" />
-                  <span>Validation...</span>
+                  Annuler
                 </button>
-              ) : (
-                <EditableLabelButton
-                  type="submit"
-                  disabled={exceedsStock || (selectedSupply?.remainingStock ?? 0) <= 0}
-                  value={tLabel(workspace.settings, 'deliveries.submitButton')}
-                  canEdit={canInlineEdit}
-                  onSave={(v) => onSaveText('deliveries.submitButton', v)}
-                  icon={<Plus className="w-4 h-4 shrink-0" />}
-                  className="px-4 py-2 text-sm font-semibold text-white bg-[#2563A6] hover:bg-[#1d518a] rounded flex items-center gap-2 cursor-pointer disabled:opacity-50"
-                />
-              )}
+                {submitting ? (
+                  <button
+                    type="submit"
+                    disabled
+                    className="px-4 py-2 text-sm font-semibold text-white bg-[#2563A6] rounded flex items-center gap-2 opacity-50"
+                  >
+                    <Plus className="w-4 h-4" />
+                    <span>Validation...</span>
+                  </button>
+                ) : (
+                  <EditableLabelButton
+                    type="submit"
+                    disabled={exceedsStock || (selectedSupply?.remainingStock ?? 0) <= 0}
+                    value={tLabel(workspace.settings, 'deliveries.submitButton')}
+                    canEdit={canInlineEdit}
+                    onSave={(v) => onSaveText('deliveries.submitButton', v)}
+                    icon={<Plus className="w-4 h-4 shrink-0" />}
+                    className="px-4 py-2 text-sm font-semibold text-white bg-[#2563A6] hover:bg-[#1d518a] rounded flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                  />
+                )}
+              </div>
             </div>
           </form>
         </section>
@@ -495,8 +516,8 @@ export function DeliveriesView({
       {/* Deliveries Table */}
       <section className="bg-white border border-[#D4E2F0] rounded-lg overflow-hidden">
         <div className="p-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-3 flex-1">
-            <div className="relative flex-1 min-w-[200px] max-w-sm">
+          <div className="flex flex-wrap items-center gap-3 flex-1 w-full">
+            <div className="relative flex-1 min-w-0 w-full sm:min-w-[200px] sm:max-w-sm">
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
@@ -509,7 +530,7 @@ export function DeliveriesView({
             <select
               value={serviceFilter}
               onChange={(e) => setServiceFilter(e.target.value)}
-              className="px-3 py-2 text-sm border border-slate-300 rounded bg-white"
+              className="w-full sm:w-auto max-w-full min-w-0 px-3 py-2 text-sm border border-slate-300 rounded bg-white"
             >
               <option value="TOUS">Tous les services</option>
               {workspace.services.map((srv) => (
@@ -628,15 +649,15 @@ export function DeliveriesView({
 
       {/* Edit Delivery Modal */}
       {editingDelivery && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4" role="dialog" aria-modal="true">
-          <form onSubmit={handleSaveEdit} className="w-full max-w-lg bg-white border border-slate-200 rounded-lg overflow-hidden">
-            <div className="px-5 py-4 bg-[#17365D] text-white flex items-center justify-between">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-3 sm:p-4" role="dialog" aria-modal="true">
+          <form onSubmit={handleSaveEdit} className="w-full max-w-lg max-h-[92vh] flex flex-col bg-white border border-slate-200 rounded-lg overflow-hidden">
+            <div className="px-4 sm:px-5 py-4 bg-[#17365D] text-white flex items-center justify-between shrink-0">
               <h3 className="text-base font-semibold">Corriger la délivrance {editingDelivery.dischargeNumber}</h3>
               <button type="button" onClick={() => setEditingDelivery(null)} className="p-1 text-blue-100 hover:text-white cursor-pointer">
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="p-5 space-y-4">
+            <div className="p-4 sm:p-5 space-y-4 overflow-y-auto">
               {editError && (
                 <div className="p-3 rounded bg-red-50 border border-red-200 text-sm text-[#D64545]">{editError}</div>
               )}
@@ -654,7 +675,7 @@ export function DeliveriesView({
                   ))}
                 </select>
               </div>
-              <div className="grid grid-cols-2 gap-3.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1">Quantité délivrée</label>
                   <input
@@ -678,7 +699,7 @@ export function DeliveriesView({
                   />
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-3.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1">Service bénéficiaire</label>
                   <select
@@ -714,7 +735,7 @@ export function DeliveriesView({
                 />
               </div>
             </div>
-            <div className="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
+            <div className="px-4 sm:px-5 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap justify-end gap-2 shrink-0">
               <button type="button" onClick={() => setEditingDelivery(null)} className="px-4 py-2 text-sm border border-slate-300 rounded bg-white cursor-pointer">
                 Annuler
               </button>
@@ -728,16 +749,16 @@ export function DeliveriesView({
 
       {/* Services Management Modal */}
       {servicesModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4" role="dialog" aria-modal="true">
-          <div className="w-full max-w-xl bg-white border border-slate-200 rounded-lg overflow-hidden max-h-[90vh] flex flex-col">
-            <div className="px-5 py-4 bg-[#17365D] text-white flex items-center justify-between">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-3 sm:p-4" role="dialog" aria-modal="true">
+          <div className="w-full max-w-xl bg-white border border-slate-200 rounded-lg overflow-hidden max-h-[92vh] flex flex-col">
+            <div className="px-4 sm:px-5 py-4 bg-[#17365D] text-white flex items-center justify-between shrink-0">
               <h3 className="text-base font-semibold">Gestion des services bénéficiaires</h3>
               <button type="button" onClick={() => setServicesModalOpen(false)} className="p-1 text-blue-100 hover:text-white cursor-pointer">
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="p-5 overflow-y-auto space-y-5">
+            <div className="p-4 sm:p-5 overflow-y-auto space-y-5">
               <form onSubmit={handleSaveService} className="bg-[#EAF2F8]/60 p-4 rounded border border-[#D4E2F0] space-y-3">
                 <p className="text-xs font-semibold text-[#17365D]">
                   {editingService ? `Modifier le service "${editingService.name}"` : 'Ajouter un nouveau service'}
@@ -760,27 +781,26 @@ export function DeliveriesView({
                     className="px-3 py-2 text-sm border border-slate-300 rounded bg-white"
                   />
                 </div>
-                <div className="flex justify-end gap-2">
-                  {editingService && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setEditingService(null);
-                        setNewServiceName('');
-                        setNewServiceDirector('');
-                      }}
-                      className="px-3 py-1.5 text-xs border border-slate-300 rounded bg-white cursor-pointer"
-                    >
-                      Annuler édition
-                    </button>
-                  )}
+                <div className="flex flex-wrap justify-end gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setEditingService(null);
+                      setNewServiceName('');
+                      setNewServiceDirector('');
+                      setServiceError(null);
+                    }}
+                    className="px-3 py-1.5 text-xs border border-slate-300 rounded bg-white hover:bg-slate-50 cursor-pointer"
+                  >
+                    {editingService ? 'Annuler édition' : 'Annuler'}
+                  </button>
                   <button type="submit" className="px-3 py-1.5 text-xs font-semibold text-white bg-[#2563A6] rounded cursor-pointer">
                     {editingService ? 'Mettre à jour' : 'Ajouter le service'}
                   </button>
                 </div>
               </form>
 
-              <div className="border border-slate-200 rounded overflow-hidden">
+              <div className="border border-slate-200 rounded overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
                     <tr className="bg-slate-50 border-b border-slate-200 text-slate-600">

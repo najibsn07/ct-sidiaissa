@@ -138,7 +138,7 @@ export function HistoryView({
           />
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
           {isAdmin && activeTab === 'operations' && workspace.operationsHistory.length > 0 && (
             <button
               type="button"
@@ -146,7 +146,7 @@ export function HistoryView({
               onClick={() => setConfirmClearOpen(true)}
               className="px-3.5 py-2 text-xs font-semibold text-white bg-[#D64545] hover:bg-[#b93838] rounded flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
             >
-              <Trash2 className="w-3.5 h-3.5" />
+              <Trash2 className="w-3.5 h-3.5 shrink-0" />
               <span>Vider le tableau</span>
             </button>
           )}
@@ -156,11 +156,11 @@ export function HistoryView({
               type="button"
               disabled={undoingId !== null}
               onClick={handleUndoLast}
-              className="px-3.5 py-2 text-xs font-semibold text-white bg-[#F2994A] hover:bg-[#d98236] rounded flex items-center gap-2 cursor-pointer disabled:opacity-60"
+              className="px-3.5 py-2 text-xs font-semibold text-white bg-[#F2994A] hover:bg-[#d98236] rounded flex items-center gap-2 text-left max-w-full cursor-pointer disabled:opacity-60"
               title={latestUndoable.details}
             >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>
+              <RotateCcw className="w-3.5 h-3.5 shrink-0" />
+              <span className="truncate">
                 {undoingId === 'last'
                   ? 'Annulation...'
                   : `Annuler la dernière opération (${latestUndoable.entityLabel})`}
@@ -179,7 +179,7 @@ export function HistoryView({
       {activeTab === 'operations' ? (
         <section className="bg-white border border-[#D4E2F0] rounded-lg overflow-hidden">
           <div className="p-4 border-b border-slate-200 flex flex-wrap items-center gap-3">
-            <div className="relative flex-1 min-w-[200px] max-w-xs">
+            <div className="relative flex-1 min-w-0 w-full sm:min-w-[200px] sm:max-w-xs">
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
@@ -193,7 +193,7 @@ export function HistoryView({
             <select
               value={typeFilter}
               onChange={(e) => setTypeFilter(e.target.value as 'ALL' | 'ENTREE' | 'DELIVRANCE')}
-              className="px-3 py-2 text-sm border border-slate-300 rounded bg-white"
+              className="w-full sm:w-auto max-w-full min-w-0 px-3 py-2 text-sm border border-slate-300 rounded bg-white"
             >
               <option value="ALL">Entrées et délivrances</option>
               <option value="ENTREE">Entrées uniquement</option>
@@ -203,7 +203,7 @@ export function HistoryView({
             <select
               value={serviceFilter}
               onChange={(e) => setServiceFilter(e.target.value)}
-              className="px-3 py-2 text-sm border border-slate-300 rounded bg-white"
+              className="w-full sm:w-auto max-w-full min-w-0 px-3 py-2 text-sm border border-slate-300 rounded bg-white"
             >
               <option value="TOUS">Tous services / provenances</option>
               {workspace.services.map((srv) => (
@@ -217,7 +217,7 @@ export function HistoryView({
               type="date"
               value={dateFilter}
               onChange={(e) => setDateFilter(e.target.value)}
-              className="px-3 py-2 text-sm font-mono-tabular border border-slate-300 rounded"
+              className="w-full sm:w-auto px-3 py-2 text-sm font-mono-tabular border border-slate-300 rounded"
             />
             {dateFilter && (
               <button
